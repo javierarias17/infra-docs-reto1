@@ -1,0 +1,149 @@
+{
+  "info": {
+    "_postman_id": "c116263c-706c-4c36-b2fd-3276e660cf8a",
+    "name": "micro-trazabilidad",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "13050523"
+  },
+  "item": [
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "HU17 - Get order history",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_ur}}/api/v1/order-logs/10",
+              "host": [
+                "{{base_ur}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "order-logs",
+                "10"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "HU18 - Get order efficiency by restaurant",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_ur}}/api/v1/restaurants/1/efficiency",
+              "host": [
+                "{{base_ur}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "restaurants",
+                "1",
+                "efficiency"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Internal",
+      "item": [
+        {
+          "name": "HU17 - Create order log",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"orderId\": 7,\n    \"restaurantId\":5,\n    \"customerId\": 10,\n    \"newStatus\": \"PENDIENTE\",\n    \"date\": \"2026-06-22T15:09:07.904\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_ur}}/api/v1/order-logs",
+              "host": [
+                "{{base_ur}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "order-logs"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_ur",
+      "value": ""
+    }
+  ]
+}

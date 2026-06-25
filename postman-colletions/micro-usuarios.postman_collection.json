@@ -1,0 +1,305 @@
+{
+  "info": {
+    "_postman_id": "238c9ff1-2c4a-4788-a0f8-4ca1223605c0",
+    "name": "micro-usuarios",
+    "description": "# 🚀 Get started here\n\nThis template guides you through CRUD operations (GET, POST, PUT, DELETE), variables, and tests.\n\n## 🔖 **How to use this template**\n\n#### **Step 1: Send requests**\n\nRESTful APIs allow you to perform CRUD operations using the POST, GET, PUT, and DELETE HTTP methods.\n\nThis collection contains each of these [request](https://learning.postman.com/docs/sending-requests/requests/) types. Open each request and click \"Send\" to see what happens.\n\n#### **Step 2: View responses**\n\nObserve the response tab for status code (200 OK), response time, and size.\n\n#### **Step 3: Send new Body data**\n\nUpdate or add new data in \"Body\" in the POST request. Typically, Body data is also used in PUT request.\n\n```\n{\n    \"name\": \"Add your name in the body\"\n}\n\n ```\n\n#### **Step 4: Update the variable**\n\nVariables enable you to store and reuse values in Postman. We have created a [variable](https://learning.postman.com/docs/sending-requests/variables/) called `base_url` with the sample request [https://postman-api-learner.glitch.me](https://postman-api-learner.glitch.me). Replace it with your API endpoint to customize this collection.\n\n#### **Step 5: Add tests in the \"Scripts\" tab**\n\nAdding tests to your requests can help you confirm that your API is working as expected. You can write test scripts in JavaScript and view the output in the \"Test Results\" tab.\n\n<img src=\"https://content.pstmn.io/fa30ea0a-373d-4545-a668-e7b283cca343/aW1hZ2UucG5n\" alt=\"\" height=\"1530\" width=\"2162\">\n\n## 💪 Pro tips\n\n- Use folders to group related requests and organize the collection.\n    \n- Add more [scripts](https://learning.postman.com/docs/writing-scripts/intro-to-scripts/) to verify if the API works as expected and execute workflows.\n    \n\n## 💡Related templates\n\n[API testing basics](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=e9a37a28-055b-49cd-8c7e-97494a21eb54&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)  \n[API documentation](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=e9c28f47-1253-44af-a2f3-20dce4da1f18&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)  \n[Authorization methods](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=31a9a6ed-4cdf-4ced-984c-d12c9aec1c27&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "13050523"
+  },
+  "item": [
+    {
+      "name": "Public",
+      "item": [
+        {
+          "name": "HU01 - Create owner",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vargas\",\n  \"lastName\": \"Lleras\",\n  \"documentNumber\": \"26857444\",\n  \"phone\": \"+573023664441\",\n  \"birthDate\": \"2008-01-15\",\n  \"email\": \"vargas-lleras@outlook.com\",\n  \"password\": \"secret123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/user/owner",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user",
+                "owner"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "HU05 - Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Guardar token en variable local\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property(\"token\");",
+                  "    //pm.collectionVariables.set(\"jwt_token\", jsonData.token); // 👈 guarda en variable de colección",
+                  "    pm.environment.set(\"jwt_token\", jsonData.token); // 👈 opcional: guarda en el environment",
+                  "    console.log(\"Token guardado:\", jsonData.token);",
+                  "});",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  //ADMINISTRATOR  id=1\n  //\"email\": \"armando-diaz@gmail.com\",\n\n  //OWNER id=2, restaurantId=1\n  //\"email\": \"luis-martinez@gmail.com\",\n  //OWNER id=7, restaurantId=2\n  //\"email\": \"diego-osorio@gmail.com\",\n  //OWNER id=12, restaurantId=3\n  //\"email\": \"leonardo-paredez@gmail.com\",\n  //OWNER id=23, restaurantId=7\n  //\"email\": \"carlos-restrepo@hotmail.com\",\n  //OWNER id=25, restaurantId=8\n   //\"email\": \"vargas-lleras@outlook.com\",\n\n  \n  //EMPLOYEE id=3, restaurantId=1\n  //\"email\": \"marcela-lopez@hotmail.com\",\n  //EMPLOYEE id=8,  restaurantId=2\n  //\"email\": \"diana-urrutia@hotmail.com\",\n  //EMPLOYEE id=24,  restaurantId=2\n  //\"email\": \"fernanda-jaramillo@outlook.com\",\n  //EMPLOYEE id=11, restaurantId=3\n  //\"email\": \"carolina-perez@hotmail.com\",\n\n  //CUSTOMER id=9\n  //\"email\": \"martha-recalde@hotmail.com\",  \n  //CUSTOMER id=10\n  //\"email\": \"alirio-zambrano@hotmail.com\",\n  //CUSTOMER id=17\n  \"email\": \"camilo.diaz@outlook.com\",\n  \n  \"password\": \"secret123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "HU06 - Create employee",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Daniela\",\n  \"lastName\": \"Perez\",\n  \"documentNumber\": \"10615842222\",\n  \"phone\": \"+573226554441\",\n  \"email\": \"daniela-perez@outlook.com\",\n  \"password\": \"secret123\",\n  \"restaurantId\":8\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/user/employee",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user",
+                "employee"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "HU08 - Create customer",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Camilo\",\n  \"lastName\": \"Diaz\",\n  \"documentNumber\": \"1061574882\",\n  \"phone\": \"+573104218975\",\n  \"email\": \"camilo.diaz@outlook.com\",\n  \"password\": \"secret123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/user/customer",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user",
+                "customer"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Internal",
+      "item": [
+        {
+          "name": "HU02 - Is owner",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/user/1/is-owner",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user",
+                "1",
+                "is-owner"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "HU12-13- Get restaurant by employee",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/user/employee/3/restaurant-id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user",
+                "employee",
+                "3",
+                "restaurant-id"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "HU14 - Get user phone",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/user/2/phone",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user",
+                "2",
+                "phone"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    }
+  ]
+}
